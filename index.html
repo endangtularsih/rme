@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Rekam Medis Elektronik (RME)</title>
+  <style>
+    /* CSS untuk Tampilan Modern & Responsif */
+    :root {
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --border: #cbd5e1;
+      --success: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: var(--card);
+      padding: 28px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    .section-title {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 22px 0 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    label span.req {
+      color: #dc2626;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    input[readonly] {
+      background-color: #f8fafc;
+      color: #475569;
+      cursor: not-allowed;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-secondary:hover {
+      background-color: #cbd5e1;
+    }
+
+    /* Kotak Hasil Ringkasan */
+    #hasilRingkasan {
+      display: none;
+      margin-top: 24px;
+      padding: 18px;
+      border: 1px solid #86efac;
+      background-color: #f0fdf4;
+      border-radius: 8px;
+    }
+
+    #hasilRingkasan h3 {
+      margin-top: 0;
+      color: var(--success);
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Formulir Rekam Medis Elektronik (RME)</h1>
+      <p>Unit Pelayanan Rawat Jalan — Purwarupa Input Data Klinis</p>
+    </header>
+
+    <form id="rmeForm">
+      <!-- Bagian 1: Identitas Pasien -->
+      <div class="section-title">1. Identitas Pasien</div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="noRm">Nomor Rekam Medis <span class="req">*</span></label>
+          <input type="text" id="noRm" placeholder="Contoh: 00-12-34-56" required>
+        </div>
+        <div class="form-group">
+          <label for="nik">NIK (16 Digit)</label>
+          <input type="text" id="nik" maxlength="16" placeholder="Masukkan NIK pasien">
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="namaPasien">Nama Lengkap Pasien <span class="req">*</span></label>
+          <input type="text" id="namaPasien" placeholder="Sesuai KTP" required>
+        </div>
+        <div class="form-group">
+          <label for="tglLahir">Tanggal Lahir <span class="req">*</span></label>
+          <input type="date" id="tglLahir" required>
+        </div>
+        <div class="form-group">
+          <label for="umur">Umur (Otomatis)</label>
+          <input type="text" id="umur" readonly placeholder="Terhitung otomatis">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="jenisKelamin">Jenis Kelamin <span class="req">*</span></label>
+          <select id="jenisKelamin" required>
+            <option value="">-- Pilih --</option>
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="caraBayar">Cara Bayar / Penjamin <span class="req">*</span></label>
+          <select id="caraBayar" required>
+            <option value="">-- Pilih --</option>
+            <option value="BPJS Kesehatan">BPJS Kesehatan</option>
+            <option value="Umum / Pribadi">Umum / Pribadi</option>
+            <option value="Asuransi Swasta">Asuransi Swasta</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Bagian 2: Tanda-Tanda Vital (TTV) -->
+      <div class="section-title">2. Tanda-Tanda Vital (TTV)</div>
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="tensi">Tekanan Darah (mmHg)</label>
+          <input type="text" id="tensi" placeholder="Contoh: 120/80">
+        </div>
+        <div class="form-group">
+          <label for="nadi">Nadi (x/menit)</label>
+          <input type="number" id="nadi" placeholder="Contoh: 80">
+        </div>
+        <div class="form-group">
+          <label for="suhu">Suhu Tubuh (°C)</label>
+          <input type="number" step="0.1" id="suhu" placeholder="Contoh: 36.5">
+        </div>
+      </div>
+
+      <!-- Bagian 3: Asesmen & Diagnosis -->
+      <div class="section-title">3. Asesmen Klinis & Kodefikasi (ICD-10)</div>
+      <div class="form-group">
+        <label for="keluhan">Keluhan Utama & Anamnesis <span class="req">*</span></label>
+        <textarea id="keluhan" rows="3" placeholder="Tuliskan keluhan utama dan riwayat penyakit sekarang..." required></textarea>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="diagnosis">Diagnosis Utama <span class="req">*</span></label>
+          <input type="text" id="diagnosis" placeholder="Contoh: Demam Berdarah Dengue" required>
+        </div>
+        <div class="form-group">
+          <label for="kodeIcd">Kode ICD-10</label>
+          <input type="text" id="kodeIcd" placeholder="Contoh: A91">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="tindakan">Terapi / Tindakan (ICD-9-CM)</label>
+        <textarea id="tindakan" rows="2" placeholder="Tuliskan rencana terapi, obat, atau kode tindakan..."></textarea>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="btn-primary">Cek & Tampilkan Ringkasan</button>
+        <button type="reset" class="btn-secondary" id="btnReset">Reset Formulir</button>
+      </div>
+    </form>
+
+    <!-- Pratinjau Hasil Input -->
+    <div id="hasilRingkasan">
+      <h3>✓ Data Formulir Tervalidasi (Pratinjau Lokal)</h3>
+      <div id="isiRingkasan"></div>
+    </div>
+
+    <div class="footer-note">
+      * Catatan: Halaman ini berjalan secara statis di browser (front-end) dan tidak menyimpan atau mengirim data ke server.
+    </div>
+  </div>
+
+  <script>
+    // JavaScript untuk Interaktivitas Formulir
+    const tglLahirInput = document.getElementById('tglLahir');
+    const umurInput = document.getElementById('umur');
+    const rmeForm = document.getElementById('rmeForm');
+    const hasilRingkasan = document.getElementById('hasilRingkasan');
+    const isiRingkasan = document.getElementById('isiRingkasan');
+    const btnReset = document.getElementById('btnReset');
+
+    // 1. Hitung Umur Otomatis saat Tanggal Lahir dipilih
+    tglLahirInput.addEventListener('change', function () {
+      if (!this.value) {
+        umurInput.value = '';
+        return;
+      }
+      const tglLahir = new Date(this.value);
+      const hariIni = new Date();
+      let tahun = hariIni.getFullYear() - tglLahir.getFullYear();
+      let bulan = hariIni.getMonth() - tglLahir.getMonth();
+
+      if (bulan < 0 || (bulan === 0 && hariIni.getDate() < tglLahir.getDate())) {
+        tahun--;
+        bulan += 12;
+      }
+      umurInput.value = `${tahun} Tahun, ${bulan} Bulan`;
+    });
+
+    // 2. Tampilkan Ringkasan Data saat Form disubmit
+    rmeForm.addEventListener('submit', function (e) {
+      e.preventDefault(); // Mencegah halaman reload
+
+      const data = {
+        noRm: document.getElementById('noRm').value,
+        nama: document.getElementById('namaPasien').value,
+        umur: umurInput.value || '-',
+        jk: document.getElementById('jenisKelamin').value,
+        penjamin: document.getElementById('caraBayar').value,
+        tensi: document.getElementById('tensi').value || '-',
+        suhu: document.getElementById('suhu').value || '-',
+        keluhan: document.getElementById('keluhan').value,
+        diagnosis: document.getElementById('diagnosis').value,
+        icd10: document.getElementById('kodeIcd').value || '-'
+      };
+
+      isiRingkasan.innerHTML = `
+        <p><strong>No. RM / Nama:</strong> ${data.noRm} — ${data.nama} (${data.jk}, ${data.umur})</p>
+        <p><strong>Penjamin:</strong> ${data.penjamin}</p>
+        <p><strong>Vital Sign:</strong> TD ${data.tensi} mmHg | Suhu ${data.suhu} °C</p>
+        <p><strong>Keluhan:</strong> ${data.keluhan}</p>
+        <p><strong>Diagnosis (ICD-10):</strong> ${data.diagnosis} (<strong>${data.icd10}</strong>)</p>
+      `;
+
+      hasilRingkasan.style.display = 'block';
+      hasilRingkasan.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // 3. Sembunyikan ringkasan saat form di-reset
+    btnReset.addEventListener('click', function () {
+      hasilRingkasan.style.display = 'none';
+      umurInput.value = '';
+    });
+  </script>
+
+</body>
+</html>
